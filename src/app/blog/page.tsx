@@ -6,6 +6,8 @@ import PageHero from "@/components/PageHero";
 import { BUSINESS } from "@/lib/constants";
 import { getAllBlogPosts } from "@/lib/blog-posts";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Vein Health Blog",
   description:
