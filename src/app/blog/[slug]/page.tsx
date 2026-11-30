@@ -7,9 +7,6 @@ import PageHero from "@/components/PageHero";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog-posts";
 import { BUSINESS } from "@/lib/constants";
 
-// Request-time rendering makes the release gate independent of build/cache time.
-export const dynamic = "force-dynamic";
-
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -79,7 +76,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     : `${BUSINESS.siteUrl}${post.featuredImage ?? "/images/gallery/varicose-large.png"}`;
 
   return {
-    title: ["phlebologist-vs-vascular-surgeon", "spider-veins-on-face", "venous-duplex-ultrasound", "foam-sclerotherapy", "superficial-thrombophlebitis", "stasis-dermatitis", "bulging-veins-in-legs"].includes(post.slug)
+    title: ["phlebologist-vs-vascular-surgeon", "spider-veins-on-face", "venous-duplex-ultrasound", "foam-sclerotherapy", "superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug)
       ? { absolute: post.metaTitle! }
       : post.metaTitle ?? `${post.title} | Schulman Vein and Laser Center`,
     description: post.metaDescription ?? post.excerpt,
@@ -95,12 +92,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       images: [
         {
           url: ogImageUrl,
-          width: ["superficial-thrombophlebitis", "stasis-dermatitis", "bulging-veins-in-legs"].includes(post.slug) ? 1600 : post.contentHtml ? 1536 : 1200,
-          height: ["superficial-thrombophlebitis", "stasis-dermatitis", "bulging-veins-in-legs"].includes(post.slug) ? 900 : post.contentHtml ? 1024 : 675,
+          width: ["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 1600 : post.contentHtml ? 1536 : 1200,
+          height: ["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 900 : post.contentHtml ? 1024 : 675,
           alt: post.featuredImageAlt ?? post.title,
         },
       ],
-      publishedTime: post.publishAt ?? `${post.publishedAt}T00:00:00.000Z`,
+      publishedTime: `${post.publishedAt}T00:00:00.000Z`,
       authors: [post.author],
     },
   };
@@ -128,8 +125,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         "@id": `${canonicalUrl}#article`,
         headline: post.title,
         description: post.metaDescription ?? post.excerpt,
-        datePublished: post.publishAt ?? `${post.publishedAt}T00:00:00.000Z`,
-        dateModified: post.publishAt ?? `${post.publishedAt}T00:00:00.000Z`,
+        datePublished: `${post.publishedAt}T00:00:00.000Z`,
+        dateModified: `${post.publishedAt}T00:00:00.000Z`,
         author: {
           "@type": "Person",
           name: post.author,
@@ -209,8 +206,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <Image
                 src={post.featuredImage}
                 alt={post.featuredImageAlt ?? post.title}
-                width={["superficial-thrombophlebitis", "stasis-dermatitis", "bulging-veins-in-legs"].includes(post.slug) ? 1600 : post.contentHtml ? 1536 : 1200}
-                height={["superficial-thrombophlebitis", "stasis-dermatitis", "bulging-veins-in-legs"].includes(post.slug) ? 900 : post.contentHtml ? 1024 : 675}
+                width={["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 1600 : post.contentHtml ? 1536 : 1200}
+                height={["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 900 : post.contentHtml ? 1024 : 675}
                 className="w-full h-auto rounded-xl mb-8"
                 priority
               />
@@ -330,7 +327,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               ))}
             </div>
 
-            {post.faqSection?.length && !["spider-veins-on-face", "venous-duplex-ultrasound", "foam-sclerotherapy", "superficial-thrombophlebitis", "stasis-dermatitis", "bulging-veins-in-legs"].includes(post.slug) ? (
+            {post.faqSection?.length && !["spider-veins-on-face", "venous-duplex-ultrasound", "foam-sclerotherapy", "superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? (
               <section className="mt-10 rounded-xl border border-gray-100 bg-white p-6 md:p-7">
                 <h2 className="font-heading text-2xl font-bold text-[var(--sv-navy)] mb-6 flex items-center gap-2">
                   <HelpCircle className="w-6 h-6 text-[var(--sv-teal)]" />
