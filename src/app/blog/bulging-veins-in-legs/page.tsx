@@ -1,4 +1,4 @@
-// Static approved article; middleware denies its canonical URL before the release instant.
+// Only this new article renders per request to enforce its exact release instant.
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,10 +7,10 @@ import { AlertTriangle, CalendarDays, CheckCircle2, ChevronRight, Clock3, HelpCi
 import PageHero from "@/components/PageHero";
 import type { BlogPost } from "@/lib/blog-posts";
 import { scheduledBulgingVeins } from "@/lib/scheduled-bulging-veins";
+import { isBlogPostPublic } from "@/lib/blog-publication";
 import { BUSINESS } from "@/lib/constants";
 
-// Request-time rendering makes the release gate independent of build/cache time.
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 const CALLOUT_STYLES: Record<
   "tip" | "warning" | "info",
@@ -58,7 +58,7 @@ function getCanonicalSlug(slug: string) {
 export async function generateMetadata(): Promise<Metadata> {
   const post: BlogPost & { publishAt: string } = scheduledBulgingVeins;
 
-  if (!post) {
+  if (!isBlogPostPublic(post)) {
     return {
       title: "Article Not Found | Schulman Vein and Laser Center",
       description: "The requested article could not be found.",
@@ -102,7 +102,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BlogPostPage() {
   const post: BlogPost & { publishAt: string } = scheduledBulgingVeins;
 
-  if (!post) {
+  if (!isBlogPostPublic(post)) {
     notFound();
   }
 
