@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/lib/blog-posts";
 
+export const dynamic = "force-dynamic";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.schulmanveincenter.com";
   const homepageDate = new Date("2026-04-08T00:00:00.000Z");
@@ -143,7 +145,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((post) => post.slug !== "evlt-vs-sclerotherapy-which-treatment-is-right")
     .map((post) => ({
       url: `${base}/blog/${post.slug}`,
-      lastModified: new Date(post.publishedAt),
+      lastModified: new Date(post.publishAt ?? post.publishedAt),
       changeFrequency: "monthly",
       priority: 0.7,
     }));
