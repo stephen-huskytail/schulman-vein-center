@@ -1,3 +1,6 @@
+import { isBlogPostPublic } from "./blog-publication";
+import { scheduledBulgingVeins } from "./scheduled-bulging-veins";
+
 export const BLOG_CATEGORIES = ["Vein Health", "Treatments", "Patient Guide", "Insurance"] as const;
 
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
@@ -32,6 +35,7 @@ export type BlogPost = {
   excerpt: string;
   category: BlogCategory;
   publishedAt: string;
+  publishAt?: string;
   readTimeMinutes: number;
   author: string;
   body: BlogPostSection[];
@@ -48,6 +52,7 @@ export type BlogPost = {
 };
 
 export const BLOG_POSTS: BlogPost[] = [
+  scheduledBulgingVeins,
 {
   "slug": "stasis-dermatitis",
   "title": "Stasis Dermatitis: Itchy, Dark Ankle Skin and Your Veins",
@@ -5367,10 +5372,10 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
-export function getAllBlogPosts() {
-  return [...BLOG_POSTS].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+export function getAllBlogPosts(now = Date.now()) {
+  return BLOG_POSTS.filter((post) => isBlogPostPublic(post, now)).sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 }
 
-export function getBlogPostBySlug(slug: string) {
-  return BLOG_POSTS.find((post) => post.slug === slug);
+export function getBlogPostBySlug(slug: string, now = Date.now()) {
+  return BLOG_POSTS.find((post) => post.slug === slug && isBlogPostPublic(post, now));
 }
