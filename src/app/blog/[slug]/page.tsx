@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     : `${BUSINESS.siteUrl}${post.featuredImage ?? "/images/gallery/varicose-large.png"}`;
 
   return {
-    title: ["phlebologist-vs-vascular-surgeon", "spider-veins-on-face", "venous-duplex-ultrasound", "foam-sclerotherapy", "superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug)
+    title: ["evlt-procedure", "phlebologist-vs-vascular-surgeon", "spider-veins-on-face", "venous-duplex-ultrasound", "foam-sclerotherapy", "superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug)
       ? { absolute: post.metaTitle! }
       : post.metaTitle ?? `${post.title} | Schulman Vein and Laser Center`,
     description: post.metaDescription ?? post.excerpt,
@@ -92,8 +92,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       images: [
         {
           url: ogImageUrl,
-          width: ["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 1600 : post.contentHtml ? 1536 : 1200,
-          height: ["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 900 : post.contentHtml ? 1024 : 675,
+          width: ["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 1600 : post.slug === "evlt-procedure" ? 1200 : post.contentHtml ? 1536 : 1200,
+          height: ["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 900 : post.slug === "evlt-procedure" ? 675 : post.contentHtml ? 1024 : 675,
           alt: post.featuredImageAlt ?? post.title,
         },
       ],
@@ -206,8 +206,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <Image
                 src={post.featuredImage}
                 alt={post.featuredImageAlt ?? post.title}
-                width={["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 1600 : post.contentHtml ? 1536 : 1200}
-                height={["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 900 : post.contentHtml ? 1024 : 675}
+                width={["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 1600 : post.slug === "evlt-procedure" ? 1200 : post.contentHtml ? 1536 : 1200}
+                height={["superficial-thrombophlebitis", "stasis-dermatitis"].includes(post.slug) ? 900 : post.slug === "evlt-procedure" ? 675 : post.contentHtml ? 1024 : 675}
                 className="w-full h-auto rounded-xl mb-8"
                 priority
               />
