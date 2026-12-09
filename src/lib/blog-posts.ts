@@ -1,3 +1,4 @@
+import { scheduledBleedingVaricoseVeins } from "./scheduled-bleeding-varicose-veins";
 import { scheduledReticularVeins } from "./scheduled-reticular-veins";
 import { isBlogPostPublic } from "./blog-publication";
 import { scheduledBulgingVeins } from "./scheduled-bulging-veins";
@@ -53,6 +54,7 @@ export type BlogPost = {
 };
 
 export const BLOG_POSTS: BlogPost[] = [
+  scheduledBleedingVaricoseVeins,
   scheduledReticularVeins,
 {
   "slug": "evlt-procedure",
