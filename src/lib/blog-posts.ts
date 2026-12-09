@@ -1,3 +1,4 @@
+import { scheduledReticularVeins } from "./scheduled-reticular-veins";
 import { isBlogPostPublic } from "./blog-publication";
 import { scheduledBulgingVeins } from "./scheduled-bulging-veins";
 
@@ -52,6 +53,7 @@ export type BlogPost = {
 };
 
 export const BLOG_POSTS: BlogPost[] = [
+  scheduledReticularVeins,
 {
   "slug": "evlt-procedure",
   "title": "EVLT Procedure: What Endovenous Laser Ablation Involves",
