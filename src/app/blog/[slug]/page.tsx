@@ -47,7 +47,12 @@ function formatDate(date: string) {
 }
 
 export function generateStaticParams() {
-  return getAllBlogPosts().map((post) => ({ slug: post.slug }));
+  // These posts have dedicated routes that own their release gates and metadata.
+  // Prebuilding them here shadows those routes after their release time passes.
+  const dedicatedSlugs = new Set(["bulging-veins-in-legs", "reticular-veins"]);
+  return getAllBlogPosts()
+    .filter((post) => !dedicatedSlugs.has(post.slug))
+    .map((post) => ({ slug: post.slug }));
 }
 
 function getCanonicalSlug(slug: string) {
