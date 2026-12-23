@@ -49,7 +49,7 @@ function formatDate(date: string) {
 export function generateStaticParams() {
   // These posts have dedicated routes that own their release gates and metadata.
   // Prebuilding them here shadows those routes after their release time passes.
-  const dedicatedSlugs = new Set(["bulging-veins-in-legs", "reticular-veins", "bleeding-varicose-veins"]);
+  const dedicatedSlugs = new Set(["bulging-veins-in-legs", "reticular-veins", "bleeding-varicose-veins", "spider-vein-matting"]);
   return getAllBlogPosts()
     .filter((post) => !dedicatedSlugs.has(post.slug))
     .map((post) => ({ slug: post.slug }));
