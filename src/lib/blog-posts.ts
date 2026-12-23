@@ -1,3 +1,4 @@
+import { scheduledSpiderVeinMatting } from "./scheduled-spider-vein-matting";
 import { scheduledBleedingVaricoseVeins } from "./scheduled-bleeding-varicose-veins";
 import { scheduledReticularVeins } from "./scheduled-reticular-veins";
 import { isBlogPostPublic } from "./blog-publication";
@@ -54,6 +55,7 @@ export type BlogPost = {
 };
 
 export const BLOG_POSTS: BlogPost[] = [
+  scheduledSpiderVeinMatting,
   scheduledBleedingVaricoseVeins,
   scheduledReticularVeins,
 {
