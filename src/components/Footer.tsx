@@ -1,5 +1,6 @@
 "use client";
 
+import CurrentYear from "./CurrentYear";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -8,7 +9,6 @@ import { BUSINESS, LOCATIONS } from "@/lib/constants";
 import CallNowButton from "@/components/CallNowButton";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
   const isManhasset = usePathname() === "/locations/manhasset";
   const contactHref = isManhasset ? "/contact?location=manhasset#contact" : "/contact";
   const manhasset = LOCATIONS.find((location) => location.id === "manhasset")!;
@@ -157,7 +157,7 @@ export default function Footer() {
       <div className="py-5">
         <div className="container-sv flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/50">
           <p>
-            © {year} Schulman Vein and Laser Center. All rights reserved. · SEO by{" "}
+            © <CurrentYear initial={2027} /> Schulman Vein and Laser Center. All rights reserved. · SEO by{" "}
             <a
               href="https://www.huskytaildigital.com"
               target="_blank"
